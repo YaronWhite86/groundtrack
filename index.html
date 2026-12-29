@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Groundtrack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Record labelled GPS tracks and download them.">
+<meta name="theme-color" content="#ff5a1f">
+<!-- OpenStreetMap's tile servers require a referrer -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-title" content="Groundtrack">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<main id="home" hidden>
+  <form id="start">
+    <h1>Groundtrack</h1>
+    <label for="label">Label for this recording</label>
+    <input id="label" list="labels" maxlength="120" autocomplete="off" enterkeyhint="go" placeholder="e.g. North field perimeter">
+    <datalist id="labels"></datalist>
+    <button class="big">Start recording</button>
+    <p>Keep Groundtrack open while you walk. Your phone stops sending GPS if you lock it or switch apps.</p>
+  </form>
+  <div id="interrupted"></div>
+  <section>
+    <h2>Recordings</h2>
+    <input id="search" type="search" placeholder="Search labels and notes" aria-label="Search recordings" hidden>
+    <ul id="list"></ul>
+    <div id="all" hidden>
+      <label for="all-format">Download every recording in one file</label>
+      <div class="pair">
+        <select id="all-format"><option value="geojson">GeoJSON</option><option value="csv">CSV</option><option value="gpx">GPX</option></select>
+        <button id="all-go" class="dark">Download all</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="recording" hidden>
+  <header><strong id="rec-label"></strong><span id="rec-status" role="status"></span></header>
+  <div class="mapbox"><div id="rec-map"></div><button id="recentre" hidden>Follow me</button></div>
+  <footer>
+    <dl>
+      <div><dt>Time</dt><dd id="rec-time">0:00</dd></div>
+      <div><dt>Distance</dt><dd id="rec-dist">0 m</dd></div>
+      <div><dt>Points</dt><dd id="rec-points">0</dd></div>
+      <div><dt>Accuracy</dt><dd id="rec-acc">–</dd></div>
+    </dl>
+    <div class="pair"><button id="pocket">Pocket mode</button><button id="stop" class="dark">Stop</button></div>
+  </footer>
+</main>
+
+<main id="detail" hidden>
+  <header><button id="back">Back</button><span id="det-when"></span></header>
+  <div class="mapbox"><div id="det-map"></div></div>
+  <section>
+    <label for="det-label">Label</label>
+    <input id="det-label" maxlength="120" autocomplete="off">
+    <dl id="det-stats"></dl>
+    <p id="det-gaps" hidden></p>
+    <h2>Download</h2>
+    <div id="files"></div>
+    <label for="det-notes">Notes</label>
+    <textarea id="det-notes" rows="3" placeholder="Phone position, weather, route, anything worth knowing later"></textarea>
+    <button id="delete">Delete recording</button>
+  </section>
+</main>
+
+<div id="pocket-screen" hidden>
+  <p id="pocket-info"></p>
+  <button id="unlock">Hold to unlock</button>
+</div>
+
+<dialog id="confirm">
+  <p id="confirm-text"></p>
+  <form method="dialog" class="pair"><button value="no">Cancel</button><button value="yes" class="dark">Delete</button></form>
+</dialog>
+<div id="toast" role="alert" hidden></div>
+
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
